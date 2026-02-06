@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BunyFM Control</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="config.js"></script>
+  </head>
+  <body>
+    <div class="backdrop"></div>
+    <main class="shell">
+      <header class="hero">
+        <p class="eyebrow">BunyFM</p>
+        <h1>Local Script Console</h1>
+        <p class="subtext">
+          Trigger voice scripts on your network with a clean, focused control
+          panel.
+        </p>
+      </header>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Server</h2>
+          <span class="badge">configurable</span>
+        </div>
+        <label class="field">
+          <span>API Base URL</span>
+          <div class="row">
+            <input
+              id="apiBase"
+              type="url"
+              placeholder="http://stardust.dannykansas.com:9099"
+              autocomplete="off"
+            />
+            <button id="saveServer" type="button" class="ghost">Save</button>
+          </div>
+          <small class="hint"
+            >Stored locally in your browser and used for all calls.</small
+          >
+        </label>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <h2>Bunny Say...</h2>
+          <span class="badge">voice</span>
+        </div>
+
+        <form id="bunnyForm" class="stack">
+          <label class="field">
+            <span>Spoken text</span>
+            <textarea
+              id="bunnyText"
+              placeholder="Type the phrase you want the bunny to say..."
+              rows="3"
+              required
+            ></textarea>
+          </label>
+
+          <div class="switches">
+            <label class="switch">
+              <input id="avaFlag" type="checkbox" />
+              <span class="slider"></span>
+              <span class="label">Use Ava voice</span>
+            </label>
+            <label class="switch">
+              <input id="noSignoffFlag" type="checkbox" />
+              <span class="slider"></span>
+              <span class="label">Disable signoff</span>
+            </label>
+          </div>
+
+          <div class="row">
+            <button id="sendButton" type="submit">Send Bunny Say</button>
+            <span class="status" id="status">Ready.</span>
+          </div>
+          <pre class="output" id="output" hidden></pre>
+        </form>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
